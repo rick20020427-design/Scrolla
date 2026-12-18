@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Scrolla · 采集练习</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#eef1f6;color:#1c2439;font:15px -apple-system,BlinkMacSystemFont,sans-serif}header{height:74px;display:flex;align-items:center;gap:14px;padding:0 4vw}b{margin-right:auto;font-size:20px}button{background:white;border:0;border-radius:9px;padding:10px 18px;font:inherit;cursor:pointer}button.on{background:#475dea;color:white}
+main{margin:auto;width:min(88vw,1100px);height:calc(100vh - 135px);background:white;border-radius:16px;overflow:auto;scrollbar-width:none}main::-webkit-scrollbar{display:none}footer{text-align:center;margin:15px;color:#565f74}article{padding:5%}h1{font-size:34px}small{font-weight:bold;color:#485de7;letter-spacing:.14em}section{display:grid;grid-template-columns:1fr 2fr 2fr 1fr;line-height:46px;border-bottom:1px solid #e2e5ef;font-variant-numeric:tabular-nums}section span:last-child{text-align:right}#page{height:100%;display:flex;flex-direction:column;justify-content:center;padding:7%;background:linear-gradient(130deg,white,#f8f9ff)}strong{font-size:clamp(40px,6vw,96px);letter-spacing:-.05em;color:#344cd4}p{color:#56647c;line-height:1.7}i{display:inline-block;background:#5e73ed;width:7%;border-radius:4px;margin:1%;max-height:16vh}
+</style>
+<header><b>Scrolla　/　模拟资料</b><button class="on" id="a">① 长表格</button><button id="b">② 翻页演示</button><button id="prev">←</button><button id="next">→</button></header>
+<main></main><footer></footer>
+<script>
+const area=document.querySelector('main'),hint=document.querySelector('footer');let page=-1
+function show(n){
+page=Math.min(4,n)
+a.classList.toggle('on',page<0);b.classList.toggle('on',page>=0)
+area.scrollTop=0
+if(page<0){
+area.innerHTML='<article><small>SCROLLA / TEST 01</small><h1>费用明细表</h1><p>100 笔模拟记录 · 仅供采集练习</p><section><span>序号</span><span>流水编号</span><span>分类</span><span>金额</span></section>'+Array.from({length:100},(_,i)=>'<section><span>'+String(i+1).padStart(3,'0')+'</span><span>TR-'+(281137+i*307)+'</span><span>'+['办公用品','设备维护','差旅费用','项目支出','数字服务'][i%5]+'</span><span>¥ '+(137+(i*913.25)%5811).toFixed(2)+'</span></section>').join('')+'<p>记录结束  /  100</p></article>'
+hint.textContent='框选白色正文，避开按钮和边缘。缓慢向下滚动，检查 001 至 100 是否连续。'
+}else{
+let j=[0,1,1,3,4][page]
+area.innerHTML='<div id="page"><small>SCROLLA / RESEARCH NOTES</small><h1>'+['项目概览','样本数量','样本数量','进度跟踪','统计结果'][page]+'</h1><strong>'+['Q4','1,208','1,209','76%','98.2%'][page]+'</strong><div>'+Array.from({length:10},(_,i)=>'<i style="height:'+(22+((i+1)*39+j*53)%94)+'px"></i>').join('')+'</div><p>模拟项目资料　/　仅供采集测试</p></div>'
+hint.textContent=(page+1)+' / 5　只框选白色卡片内部。用方向键翻页，第二、三页仅一个数字不同，回翻可测试去重。'
+}}
+a.onclick=()=>show(-1);b.onclick=()=>show(0);next.onclick=()=>show(page+1);prev.onclick=()=>show(Math.max(0,page-1))
+document.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()};show(-1)
+</script></html>
